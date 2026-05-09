@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ARJUN KULKARNI | AI Engineer &amp; Agentic Systems</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+    body {
+      background-color: #000000;
+      scroll-behavior: smooth;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      vertical-align: middle;
+    }
+    /* Custom scrollbar for technical feel */
+    ::-webkit-scrollbar {
+      width: 4px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #000000;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #353535;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #ffffff;
+    }
+    .ink-trap-border {
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .ink-trap-border:hover {
+      border-color: rgba(255, 255, 255, 1);
+    }
+    .accent-glow {
+      box-shadow: 0 0 40px -10px rgba(255, 255, 255, 0.05);
+    }
+    
+    /* Reveal Animation Classes */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s ease-out;
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        transition: none;
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "secondary-container": "#474649",
+            "on-tertiary-fixed": "#1c1b1b",
+            "surface-container-lowest": "#0e0e0e",
+            "on-secondary": "#313032",
+            "tertiary-container": "#e5e2e1",
+            "surface-dim": "#131313",
+            "on-primary-fixed-variant": "#454747",
+            "on-primary-container": "#636565",
+            "primary-fixed": "#e2e2e2",
+            "on-error": "#690005",
+            "tertiary-fixed": "#e5e2e1",
+            "surface-container-highest": "#353535",
+            "on-secondary-fixed-variant": "#474649",
+            "secondary": "#c8c6c8",
+            "inverse-on-surface": "#303030",
+            "outline": "#8e9192",
+            "secondary-fixed": "#e5e1e4",
+            "background": "#131313",
+            "on-secondary-container": "#b7b4b7",
+            "on-surface": "#e2e2e2",
+            "surface-tint": "#c6c6c7",
+            "on-primary-fixed": "#1a1c1c",
+            "error": "#ffb4ab",
+            "on-tertiary": "#313030",
+            "outline-variant": "#444748",
+            "on-error-container": "#ffdad6",
+            "surface-container": "#1f1f1f",
+            "secondary-fixed-dim": "#c8c6c8",
+            "primary-fixed-dim": "#c6c6c7",
+            "on-secondary-fixed": "#1c1b1d",
+            "surface": "#131313",
+            "surface-container-high": "#2a2a2a",
+            "primary": "#ffffff",
+            "on-background": "#e2e2e2",
+            "tertiary-fixed-dim": "#c9c6c5",
+            "tertiary": "#ffffff",
+            "on-primary": "#2f3131",
+            "surface-container-low": "#1b1b1b",
+            "surface-bright": "#393939",
+            "on-surface-variant": "#c4c7c8",
+            "inverse-primary": "#5d5f5f",
+            "primary-container": "#e2e2e2",
+            "on-tertiary-fixed-variant": "#474646",
+            "error-container": "#93000a",
+            "surface-variant": "#353535",
+            "inverse-surface": "#e2e2e2",
+            "on-tertiary-container": "#656464"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "gutter": "24px",
+            "section-gap": "160px",
+            "container-max": "1200px",
+            "margin-mobile": "24px",
+            "margin-desktop": "80px"
+          },
+          "fontFamily": {
+            "display": ["Hanken Grotesk"],
+            "body-md": ["Hanken Grotesk"],
+            "headline-md": ["Hanken Grotesk"],
+            "headline-lg": ["Hanken Grotesk"],
+            "body-lg": ["Hanken Grotesk"],
+            "label-sm": ["JetBrains Mono"],
+            "headline-lg-mobile": ["Hanken Grotesk"],
+            "label-md": ["JetBrains Mono"]
+          },
+          "fontSize": {
+            "display": ["72px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "700"}],
+            "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+            "headline-md": ["20px", {"lineHeight": "1.4", "fontWeight": "500"}],
+            "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+            "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+            "label-sm": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.1em", "fontWeight": "400"}],
+            "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+            "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "500"}]
+          }
+        },
+      }
+    }
+  </script>
+</head>
+<body class="font-body-md text-on-surface">
+<nav class="fixed top-0 w-full z-50 bg-background/80 backdrop-blur-md border-b border-white/10 flex justify-between items-center px-margin-mobile md:px-margin-desktop h-20 mx-auto">
+<div class="font-headline-md text-headline-md font-bold tracking-tighter text-primary">
+      ARJUN KULKARNI
+    </div>
+<div class="hidden md:flex gap-8 items-center">
+<a class="font-label-md text-label-md uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors duration-300" href="#experience">EXPERIENCE</a>
+<a class="font-label-md text-label-md uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors duration-300" href="#projects">PROJECTS</a>
+<a class="font-label-md text-label-md uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors duration-300" href="#skills">SKILLS</a>
+<a class="font-label-md text-label-md uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors duration-300" href="#education">EDUCATION</a>
+</div>
+<button class="bg-primary text-on-primary px-6 py-2 font-label-md text-label-md uppercase tracking-widest hover:opacity-90 active:opacity-70 transition-all hidden sm:block">
+      RESUME
+    </button>
+<button class="sm:hidden text-primary">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</nav>
+<main class="max-w-container-max mx-auto pt-20 overflow-x-hidden">
+<!-- Hero Section -->
+<section class="min-h-[80vh] flex flex-col justify-center px-margin-mobile md:px-margin-desktop py-20 md:py-section-gap reveal">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<div class="md:col-span-10 lg:col-span-8">
+<div class="mb-6 flex items-center gap-4">
+<span class="w-12 h-[1px] bg-primary"></span>
+<span class="font-label-sm md:font-label-md text-label-sm md:text-label-md uppercase tracking-widest text-primary">AI ENGINEER • AGENTIC SYSTEMS</span>
+</div>
+<h1 class="font-display text-[48px] md:text-display leading-tight md:leading-[1.1] text-primary mb-8 max-w-4xl">
+            Engineering Production-Grade Autonomous <span class="text-outline">Agents</span> &amp; LLM Infra.
+          </h1>
+<p class="font-body-md md:font-body-lg text-body-md md:text-body-lg text-on-surface-variant mb-12 max-w-2xl">
+            Specializing in multi-agent orchestration for enterprise-scale autonomous testing. Core developer of the IntelliQA platform, leveraging LangGraph, Model Context Protocol, and event-driven architectures.
+          </p>
+<div class="flex flex-col sm:flex-row flex-wrap gap-6 items-start sm:items-center">
+<a class="flex items-center gap-2 font-label-md text-label-md hover:text-primary transition-colors" href="mailto:arjunkulkarni23@gmail.com">
+<span class="material-symbols-outlined text-primary">mail</span> <span class="break-all">arjunkulkarni23@gmail.com</span>
+</a>
+<a class="flex items-center gap-2 font-label-md text-label-md hover:text-primary transition-colors" href="tel:+917428244522">
+<span class="material-symbols-outlined text-primary">call</span> +91 7428244522
+            </a>
+<div class="flex gap-4 sm:ml-auto w-full sm:w-auto mt-4 sm:mt-0">
+<a class="font-label-sm text-label-sm border border-white/20 px-4 py-2 hover:bg-white hover:text-black transition-all text-center flex-1 sm:flex-none" href="#">GITHUB</a>
+<a class="font-label-sm text-label-sm border border-white/20 px-4 py-2 hover:bg-white hover:text-black transition-all text-center flex-1 sm:flex-none" href="#">LINKEDIN</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Experience Section (Enhanced Focus on Incedo/IntelliQA) -->
+<section class="px-margin-mobile md:px-margin-desktop py-20 md:py-section-gap reveal" id="experience">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-12 md:mb-16 gap-4">
+<h2 class="font-label-sm text-label-sm uppercase tracking-[0.2em] text-on-surface-variant flex items-center gap-4">
+          01 <span class="w-8 h-[1px] bg-white/20"></span> EXPERIENCE
+        </h2>
+<span class="font-label-sm text-label-sm text-primary/40 uppercase tracking-widest hidden sm:block">Focused on Agentic Intelligence</span>
+</div>
+<div class="space-y-12">
+<!-- Main Highlight: Incedo Inc. -->
+<div class="bg-surface-container-lowest p-6 md:p-16 border-l-2 border-primary accent-glow relative overflow-hidden transition-all group">
+<div class="absolute top-0 right-0 p-4">
+<span class="font-label-sm text-[10px] sm:text-label-sm bg-primary/10 text-primary px-2 sm:px-3 py-1 border border-primary/20">CURRENT FOCUS</span>
+</div>
+<div class="flex flex-col md:flex-row justify-between mb-12 md:mb-16 gap-4 md:gap-6 relative z-10 mt-6 md:mt-0">
+<div>
+<h3 class="font-display text-[32px] md:text-[40px] leading-tight text-primary mb-2">Incedo Inc.</h3>
+<p class="font-label-sm md:font-label-md text-label-sm md:text-label-md text-primary font-medium tracking-wider">AI ENGINEER &amp; DATA SCIENTIST — INTELLIQA PLATFORM</p>
+</div>
+<div class="md:text-right">
+<p class="font-label-sm md:font-label-md text-label-sm md:text-label-md text-primary/60">AUG 2024 — PRESENT</p>
+<p class="font-label-sm text-[10px] sm:text-label-sm text-primary/30 mt-1 uppercase">GURUGRAM, INDIA</p>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-12 relative z-10">
+<div class="lg:col-span-7 space-y-10 md:space-y-12">
+<div>
+<p class="font-label-sm text-label-sm text-primary/40 mb-4 uppercase tracking-[0.1em]">Multi-Agent Orchestration</p>
+<p class="font-body-md md:font-body-lg text-body-md md:text-body-lg text-on-surface leading-relaxed mb-6">
+                  Architected the core orchestration engine of <span class="text-primary font-medium">IntelliQA</span> using <span class="text-primary">LangGraph</span> and <span class="text-primary">Model Context Protocol (MCP)</span>. Developed autonomous UI and API testing agents capable of dynamic tool-use and environment interaction.
+                </p>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6">
+<div class="p-4 border border-white/5 bg-white/2">
+<div class="flex items-center gap-2 text-primary mb-2">
+<span class="material-symbols-outlined text-sm">precision_manufacturing</span>
+<span class="font-label-sm text-label-sm font-bold uppercase">UI Autonomy</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm md:text-base">Autonomous agents (LangGraph + Playwright MCP) executing E2E cases with <span class="text-primary">80%+ accuracy</span>.</p>
+</div>
+<div class="p-4 border border-white/5 bg-white/2">
+<div class="flex items-center gap-2 text-primary mb-2">
+<span class="material-symbols-outlined text-sm">speed</span>
+<span class="font-label-sm text-label-sm font-bold uppercase">Efficiency Gain</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm md:text-base">Realized a <span class="text-primary">60% reduction</span> in manual testing effort through self-healing execution pipelines.</p>
+</div>
+</div>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-primary/40 mb-4 uppercase tracking-[0.1em]">LLM Infrastructure &amp; Scaling</p>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6 text-sm md:text-base">
+                  Developed an automated API test generation engine processing <span class="text-primary">OpenAPI/Swagger specs</span> to produce comprehensive test suites (Positive, Negative, Edge cases) instantly.
+                </p>
+<ul class="space-y-4">
+<li class="flex gap-3 md:gap-4 items-start">
+<span class="material-symbols-outlined text-primary text-[18px] md:text-[20px] mt-1 shrink-0">stream</span>
+<p class="font-body-md text-body-md text-sm md:text-base">Implemented <span class="text-primary">Redis Pub/Sub + SSE (Server-Sent Events)</span> for real-time streaming of agent execution logs and telemetry.</p>
+</li>
+<li class="flex gap-3 md:gap-4 items-start">
+<span class="material-symbols-outlined text-primary text-[18px] md:text-[20px] mt-1 shrink-0">hub</span>
+<p class="font-body-md text-body-md text-sm md:text-base">Engineered event-driven <span class="text-primary">Kubernetes autoscaling</span> (KEDA) for FastAPI/Celery workers, improving platform uptime to <span class="text-primary">99.9%</span>.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="lg:col-span-5">
+<div class="bg-black/60 p-6 md:p-8 border border-white/10 rounded-lg h-full">
+<div class="mb-8 md:mb-10">
+<div class="flex items-center gap-3 mb-6">
+<div class="w-8 h-8 md:w-10 md:h-10 rounded bg-primary/10 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary text-[18px] md:text-[24px]">terminal</span>
+</div>
+<p class="font-label-sm text-[10px] md:text-label-sm text-primary/60 uppercase tracking-widest">Tech Stack: IntelliQA</p>
+</div>
+<div class="flex flex-wrap gap-2">
+<span class="px-2 md:px-3 py-1 bg-surface-container-highest font-label-sm text-[10px] md:text-label-sm rounded text-primary">LANGGRAPH</span>
+<span class="px-2 md:px-3 py-1 bg-surface-container-highest font-label-sm text-[10px] md:text-label-sm rounded text-primary">PLAYWRIGHT MCP</span>
+<span class="px-2 md:px-3 py-1 bg-surface-container-highest font-label-sm text-[10px] md:text-label-sm rounded">FASTAPI</span>
+<span class="px-2 md:px-3 py-1 bg-surface-container-highest font-label-sm text-[10px] md:text-label-sm rounded">KUBERNETES</span>
+<span class="px-2 md:px-3 py-1 bg-surface-container-highest font-label-sm text-[10px] md:text-label-sm rounded">REDIS PUB/SUB</span>
+<span class="px-2 md:px-3 py-1 bg-surface-container-highest font-label-sm text-[10px] md:text-label-sm rounded">CELERY</span>
+<span class="px-2 md:px-3 py-1 bg-surface-container-highest font-label-sm text-[10px] md:text-label-sm rounded">DOCKER</span>
+<span class="px-2 md:px-3 py-1 bg-surface-container-highest font-label-sm text-[10px] md:text-label-sm rounded text-primary">SSE STREAMING</span>
+</div>
+</div>
+<div class="space-y-4 md:space-y-6 pt-6 border-t border-white/10">
+<div class="flex items-center gap-4">
+<span class="font-display text-3xl md:text-4xl text-primary/20">80%</span>
+<p class="font-label-sm text-[10px] md:text-label-sm text-on-surface-variant uppercase leading-tight">E2E Accuracy with Autonomous Agents</p>
+</div>
+<div class="flex items-center gap-4">
+<span class="font-display text-3xl md:text-4xl text-primary/20">90%</span>
+<p class="font-label-sm text-[10px] md:text-label-sm text-on-surface-variant uppercase leading-tight">Reduction in Service Downtime via K8s</p>
+</div>
+</div>
+<div class="mt-8 md:mt-12">
+<p class="font-body-md text-sm md:text-body-md text-on-surface-variant italic leading-relaxed border-l border-primary/40 pl-4 md:pl-6">
+                    "Built a resilient, multi-agent ecosystem that transforms static OpenAPI specs into live, executing test intelligence."
+                  </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Projects Section -->
+<section class="px-margin-mobile md:px-margin-desktop py-20 md:py-section-gap reveal" id="projects">
+<h2 class="font-label-sm text-label-sm uppercase tracking-[0.2em] text-on-surface-variant mb-12 md:mb-16 flex items-center gap-4">
+        02 <span class="w-8 h-[1px] bg-white/20"></span> PROJECTS
+      </h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-gutter">
+<!-- Project 1 -->
+<div class="group relative bg-surface-container-lowest overflow-hidden ink-trap-border flex flex-col h-full">
+<div class="aspect-video relative overflow-hidden">
+<img alt="TradeBot Interface" class="w-full h-full object-cover grayscale transition-transform duration-700 group-hover:scale-105 group-hover:grayscale-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAS4IDdHKXLCCGajWOg4u1ZbHpK-73itC_ILIYT1pJw6RUPnLSihcbKvcm_Ql4mm5TQsC2creVgOu2TCTp6Ff3jZU_g2uEPB2xOfeff_Yh9-G0zi11BYXpuWJhnB8lqws277M9j8mzPdQDnQ-F1SmH1Ore0Xp4RU5iTwak4YH_4j34F21k8GAuunISv6U71RnRX2v2nxfk1AHA6n6hq1r7NDnQvYbtOhRKMQI_gNb7DFw_r7VkvoqorBHtyIhAA9MeG20jmQG6VfrMF"/>
+<div class="absolute inset-0 bg-black/60 group-hover:bg-black/20 transition-all duration-500"></div>
+</div>
+<div class="p-6 md:p-8 flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-4 md:mb-6">
+<h3 class="font-headline-md md:font-headline-lg text-headline-md md:text-headline-lg text-primary">TradeBot</h3>
+<span class="font-label-sm text-[10px] md:text-label-sm text-primary/40 mt-1">2021 — 2023</span>
+</div>
+<p class="font-body-md text-sm md:text-body-md text-on-surface-variant mb-6 md:mb-8 flex-grow">
+              Python-based algorithmic trading bot for the Indian stock market using Zerodha’s KiteConnect API. Features backtesting and live execution strategies.
+            </p>
+<div class="flex flex-wrap gap-2 mb-6 md:mb-8">
+<span class="px-2 md:px-3 py-1 border border-white/10 font-label-sm text-[10px] md:text-label-sm">PYTHON</span>
+<span class="px-2 md:px-3 py-1 border border-white/10 font-label-sm text-[10px] md:text-label-sm">KITECONNECT</span>
+<span class="px-2 md:px-3 py-1 border border-white/10 font-label-sm text-[10px] md:text-label-sm">PANDAS</span>
+</div>
+<a class="inline-flex items-center gap-2 font-label-md text-sm md:text-label-md text-primary hover:gap-4 transition-all mt-auto" href="#">
+              VIEW SOURCE <span class="material-symbols-outlined text-[18px] md:text-[24px]">arrow_right_alt</span>
+</a>
+</div>
+</div>
+<!-- Project 2 -->
+<div class="group relative bg-surface-container-lowest overflow-hidden ink-trap-border flex flex-col h-full">
+<div class="aspect-video relative overflow-hidden">
+<img alt="Trashnet Hardware" class="w-full h-full object-cover grayscale transition-transform duration-700 group-hover:scale-105 group-hover:grayscale-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQguk09G8kBsZMti60GyDg4zmfvfqUdYNZMmMuwdbrntqVCu8UmSpGZ_kr74lh06aB0mclN36MJObKrtJAj9ZjKhpkG7rwRjSLD0gv6PFwg_QdMZSM1vqeTjV-DhKYfqipRi3cFesi-8yDcvxnUo_F-2Wrdm-Ar4n3YindsQWRfQHRUzixQ5Lmn3fbpO7iv-B_WSBFEFtOSppWSB9nkDN33ewNDYYx4GqX9_B0fhYHiXWzFSlcYcIvb-IH4lTXz0bPL5ThJ8KCflh-"/>
+<div class="absolute inset-0 bg-black/60 group-hover:bg-black/20 transition-all duration-500"></div>
+</div>
+<div class="p-6 md:p-8 flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-4 md:mb-6">
+<h3 class="font-headline-md md:font-headline-lg text-headline-md md:text-headline-lg text-primary">Trashnet</h3>
+<span class="font-label-sm text-[10px] md:text-label-sm text-primary/40 mt-1">APR 2023</span>
+</div>
+<p class="font-body-md text-sm md:text-body-md text-on-surface-variant mb-6 md:mb-8 flex-grow">
+              CNN-based image classifier for edge-based trash categorization. Deployed on Raspberry Pi 3 via TensorFlow Lite for real-time inference.
+            </p>
+<div class="flex flex-wrap gap-2 mb-6 md:mb-8">
+<span class="px-2 md:px-3 py-1 border border-white/10 font-label-sm text-[10px] md:text-label-sm">CNN</span>
+<span class="px-2 md:px-3 py-1 border border-white/10 font-label-sm text-[10px] md:text-label-sm">TENSORFLOW LITE</span>
+<span class="px-2 md:px-3 py-1 border border-white/10 font-label-sm text-[10px] md:text-label-sm">RASPBERRY PI</span>
+</div>
+<a class="inline-flex items-center gap-2 font-label-md text-sm md:text-label-md text-primary hover:gap-4 transition-all mt-auto" href="#">
+              EXPLORE ARCHITECTURE <span class="material-symbols-outlined text-[18px] md:text-[24px]">arrow_right_alt</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- Skills Section -->
+<section class="px-margin-mobile md:px-margin-desktop py-20 md:py-section-gap bg-surface-container-lowest/50 reveal" id="skills">
+<h2 class="font-label-sm text-label-sm uppercase tracking-[0.2em] text-on-surface-variant mb-12 md:mb-16 flex items-center gap-4">
+        03 <span class="w-8 h-[1px] bg-white/20"></span> TECHNICAL STACK
+      </h2>
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10 md:gap-gutter">
+<!-- Category 1 -->
+<div class="space-y-6 md:space-y-8">
+<h3 class="font-headline-md text-lg md:text-headline-md text-primary flex items-center gap-3">
+<span class="material-symbols-outlined text-[20px] md:text-[24px]" style="font-variation-settings: 'FILL' 1;">psychology</span> AI / AGENTS
+          </h3>
+<ul class="space-y-3 md:space-y-4">
+<li class="flex items-center gap-3 font-label-md text-xs md:text-label-md text-on-surface-variant break-words">
+<span class="text-primary/20 shrink-0">01</span> LANGGRAPH (CORE)
+            </li>
+<li class="flex items-center gap-3 font-label-md text-xs md:text-label-md text-primary font-medium break-words">
+<span class="text-primary/20 shrink-0">02</span> MODEL CONTEXT PROTOCOL
+            </li>
+<li class="flex items-center gap-3 font-label-md text-xs md:text-label-md text-on-surface-variant break-words">
+<span class="text-primary/20 shrink-0">03</span> AGENTIC AI &amp; MULTI-AGENT
+            </li>
+<li class="flex items-center gap-3 font-label-md text-xs md:text-label-md text-on-surface-variant break-words">
+<span class="text-primary/20 shrink-0">04</span> RAG PIPELINES
+            </li>
+</ul>
+</div>
+<!-- Category 2 -->
+<div class="space-y-6 md:space-y-8">
+<h3 class="font-headline-md text-lg md:text-headline-md text-primary flex items-center gap-3">
+<span class="material-symbols-outlined text-[20px] md:text-[24px]" style="font-variation-settings: 'FILL' 1;">database</span> BACKEND &amp; INFRA
+          </h3>
+<ul class="space-y-3 md:space-y-4">
+<li class="flex items-center gap-3 font-label-md text-xs md:text-label-md text-on-surface-variant break-words">
+<span class="text-primary/20 shrink-0">01</span> FASTAPI &amp; CELERY
+            </li>
+<li class="flex items-center gap-3 font-label-md text-xs md:text-label-md text-on-surface-variant break-words">
+<span class="text-primary/20 shrink-0">02</span> DOCKER &amp; KUBERNETES
+            </li>
+<li class="flex items-center gap-3 font-label-md text-xs md:text-label-md text-primary font-medium break-words">
+<span class="text-primary/20 shrink-0">03</span> EVENT-DRIVEN ARCH
+            </li>
+<li class="flex items-center gap-3 font-label-md text-xs md:text-label-md text-on-surface-variant break-words">
+<span class="text-primary/20 shrink-0">04</span> REDIS (PUB/SUB + SSE)
+            </li>
+</ul>
+</div>
+<!-- Category 3 -->
+<div class="space-y-6 md:space-y-8">
+<h3 class="font-headline-md text-lg md:text-headline-md text-primary flex items-center gap-3">
+<span class="material-symbols-outlined text-[20px] md:text-[24px]" style="font-variation-settings: 'FILL' 1;">api</span> TESTING &amp; APIS
+          </h3>
+<ul class="space-y-3 md:space-y-4">
+<li class="flex items-center gap-3 font-label-md text-xs md:text-label-md text-primary font-medium break-words">
+<span class="text-primary/20 shrink-0">01</span> PLAYWRIGHT MCP
+            </li>
+<li class="flex items-center gap-3 font-label-md text-xs md:text-label-md text-on-surface-variant break-words">
+<span class="text-primary/20 shrink-0">02</span> OPENAPI / SWAGGER
+            </li>
+<li class="flex items-center gap-3 font-label-md text-xs md:text-label-md text-on-surface-variant break-words">
+<span class="text-primary/20 shrink-0">03</span> REST API DESIGN
+            </li>
+<li class="flex items-center gap-3 font-label-md text-xs md:text-label-md text-on-surface-variant break-words">
+<span class="text-primary/20 shrink-0">04</span> POSTMAN AUTO-TESTS
+            </li>
+</ul>
+</div>
+<!-- Category 4 -->
+<div class="space-y-6 md:space-y-8">
+<h3 class="font-headline-md text-lg md:text-headline-md text-primary flex items-center gap-3">
+<span class="material-symbols-outlined text-[20px] md:text-[24px]" style="font-variation-settings: 'FILL' 1;">code</span> LANGUAGES
+          </h3>
+<ul class="space-y-3 md:space-y-4">
+<li class="flex items-center gap-3 font-label-md text-xs md:text-label-md text-on-surface-variant break-words">
+<span class="text-primary/20 shrink-0">01</span> PYTHON (EXPERT)
+            </li>
+<li class="flex items-center gap-3 font-label-md text-xs md:text-label-md text-on-surface-variant break-words">
+<span class="text-primary/20 shrink-0">02</span> SQL
+            </li>
+<li class="flex items-center gap-3 font-label-md text-xs md:text-label-md text-on-surface-variant break-words">
+<span class="text-primary/20 shrink-0">03</span> BASH / SHELL
+            </li>
+<li class="flex items-center gap-3 font-label-md text-xs md:text-label-md text-on-surface-variant break-words">
+<span class="text-primary/20 shrink-0">04</span> TYPESCRIPT (BASICS)
+            </li>
+</ul>
+</div>
+</div>
+</section>
+<!-- Education Section -->
+<section class="px-margin-mobile md:px-margin-desktop py-20 md:py-section-gap reveal" id="education">
+<h2 class="font-label-sm text-label-sm uppercase tracking-[0.2em] text-on-surface-variant mb-12 md:mb-16 flex items-center gap-4">
+        04 <span class="w-8 h-[1px] bg-white/20"></span> EDUCATION
+      </h2>
+<div class="max-w-3xl">
+<div class="flex flex-col md:flex-row gap-8 md:gap-12 items-start">
+<div class="w-full md:w-auto font-display text-[40px] md:text-[48px] text-primary/10 select-none">
+            2024
+          </div>
+<div class="space-y-4 md:space-y-6">
+<div>
+<h3 class="font-headline-md md:font-headline-lg text-headline-md md:text-headline-lg text-primary mb-2">Netaji Subhas University of Technology, Delhi</h3>
+<p class="font-body-md md:font-body-lg text-body-md md:text-body-lg text-on-surface-variant">B.Tech in Computer Engineering</p>
+</div>
+<div class="flex items-center gap-4">
+<div class="px-4 py-2 bg-surface-container-high border border-white/10 rounded">
+<p class="font-label-sm text-[10px] md:text-label-sm text-primary/40 mb-1 uppercase">GPA</p>
+<p class="font-headline-md text-base md:text-headline-md text-primary">7.90 / 10.0</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer Implementation -->
+<footer class="w-full py-8 md:py-12 px-margin-mobile md:px-margin-desktop border-t border-white/10 reveal">
+<div class="flex flex-col md:flex-row justify-between items-center gap-6 md:gap-8 max-w-container-max mx-auto">
+<div class="font-label-md text-label-md font-bold text-primary text-center md:text-left">
+          ARJUN KULKARNI
+        </div>
+<p class="font-label-sm text-[10px] md:text-label-sm uppercase tracking-widest text-on-surface-variant text-center md:text-left">
+          © 2024 ARJUN KULKARNI. ENGINEERED FOR PRECISION.
+        </p>
+<div class="flex flex-wrap justify-center gap-4 md:gap-8">
+<a class="font-label-sm text-[10px] md:text-label-sm uppercase tracking-widest text-on-surface-variant hover:text-primary hover:underline underline-offset-4 transition-all duration-300" href="#">GITHUB</a>
+<a class="font-label-sm text-[10px] md:text-label-sm uppercase tracking-widest text-on-surface-variant hover:text-primary hover:underline underline-offset-4 transition-all duration-300" href="#">LINKEDIN</a>
+<a class="font-label-sm text-[10px] md:text-label-sm uppercase tracking-widest text-on-surface-variant hover:text-primary hover:underline underline-offset-4 transition-all duration-300" href="#">TWITTER</a>
+<a class="font-label-sm text-[10px] md:text-label-sm uppercase tracking-widest text-on-surface-variant hover:text-primary hover:underline underline-offset-4 transition-all duration-300" href="mailto:arjunkulkarni23@gmail.com">EMAIL</a>
+</div>
+</div>
+</footer>
+</main>
+<!-- Ambient Light Effects -->
+<div class="fixed top-[-10%] right-[-10%] w-[80%] md:w-[50%] h-[50%] bg-white/5 blur-[80px] md:blur-[120px] rounded-full pointer-events-none z-0"></div>
+<div class="fixed bottom-[-10%] left-[-10%] w-[50%] md:w-[30%] h-[30%] bg-white/3 blur-[60px] md:blur-[100px] rounded-full pointer-events-none z-0"></div>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const reveals = document.querySelectorAll('.reveal');
+    const revealOptions = {
+      threshold: 0.1,
+      rootMargin: "0px 0px -50px 0px"
+    };
+
+    if ('IntersectionObserver' in window) {
+      const revealOnScroll = new IntersectionObserver(function(entries, observer) {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, revealOptions);
+
+      reveals.forEach(reveal => {
+        revealOnScroll.observe(reveal);
+      });
+    } else {
+      // Fallback for browsers that don't support IntersectionObserver
+      reveals.forEach(reveal => reveal.classList.add('active'));
+    }
+  });
+</script>
+</body></html>
